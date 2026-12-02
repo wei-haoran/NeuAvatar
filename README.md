@@ -3,7 +3,7 @@
 **Single-Image Avatars as Neural Dynamical Systems**
 
 Haoran Wei, Wencheng Han, Wenlei Liu, Yazhe Tang, Jianbing Shen
-University of Macau
+SKL-IOTSC, University of Macau
 
 We propose NeuAvatar, which recasts feed-forward avatar modeling as neural dynamical simulation, turning an avatar created from a single photo into a dynamical system with its own evolving state.
 
