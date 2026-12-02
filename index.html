@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Image Avatars as Neural Dynamical Systems</title>
+<meta name="description" content="We propose NeuAvatar, which recasts feed-forward avatar modeling as neural dynamical simulation, turning an avatar created from a single photo into a dynamical system with its own evolving state.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ABACB0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Single-Image Avatars as Neural Dynamical Systems">
+<meta property="og:description" content="We propose NeuAvatar, which recasts feed-forward avatar modeling as neural dynamical simulation, turning an avatar created from a single photo into a dynamical system with its own evolving state.">
+<meta property="og:image" content="static/images/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="static/images/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="static/images/apple-touch-icon.png">
+<link rel="stylesheet" href="static/css/main.css">
+<script defer src="static/js/data.js"></script>
+<script defer src="static/js/main.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+  <nav class="bar" id="bar" aria-label="Sections">
+    <a class="brand" href="#top"><img src="static/images/wordmark.svg" alt="NeuAvatar" width="108" height="26"></a>
+    <ul>
+      <li><a href="#film">Film</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#paper">Paper</a></li><li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </nav>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Sections">
+    <a class="brand" href="#top"><img src="static/images/wordmark.svg" alt="NeuAvatar" width="158" height="38"></a>
+    <ul>
+      <li><a href="#film">Film</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#paper">Paper</a></li><li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </nav>
+<div class="wrap hero-top">
+  <h1 class="title" id="title"><span class="l">Single-Image Avatars</span> <i class="l">as Neural Dynamical Systems</i></h1>
+  <div class="credits">
+    <div class="who">
+      <ul class="authors" aria-label="Authors">
+        <li>Haoran Wei</li>
+        <li>Wencheng Han</li>
+        <li>Wenlei Liu</li>
+        <li>Yazhe Tang</li>
+        <li>Jianbing Shen</li>
+      </ul>
+      <p class="affil">University of Macau</p>
+    </div>
+    <p class="actions">
+      <a class="btn" id="hero-play" href="#film"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6L11 6z" fill="currentColor"/></svg>Watch the film · 1:33</a>
+      <a class="tl" href="#bibtex">BibTeX<svg class="arr" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M6 2v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </p>
+  </div>
+</div>
+<div class="hero-band">
+  <img class="hero-poster" src="static/images/hero_crowd-1920.jpg"
+       srcset="static/images/hero_crowd-960.jpg 960w, static/images/hero_crowd-1280.jpg 1280w, static/images/hero_crowd-1920.jpg 1920w"
+       sizes="100vw" width="1920" height="848" fetchpriority="high"
+       alt="Dozens of avatars, each created from one image, dancing in a grey studio.">
+  <video id="hero-loop" muted loop playsinline preload="none" disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+</div>
+<p class="hero-cap"><span>Many people · one image each</span><span>From the demo film</span></p>
+</header>
+
+<main id="main">
+
+<section class="room" id="film" aria-labelledby="demo-h">
+  <span id="demo" aria-hidden="true"></span>
+  <h2 class="vh" id="demo-h">Demo film</h2>
+  <div class="wrap"><div class="inner">
+    <p class="slate eyebrow"><span>01 &nbsp; Demo film</span><span class="r">1 min 33 s · narrated</span></p>
+    <p class="statement reveal">From a single photo, NeuAvatar creates an avatar that is itself <i>a neural dynamical system.</i></p>
+  </div></div>
+  <div class="wrap"><div class="inner demo-inner">
+    <div class="plate reveal" id="demo-plate">
+      <img class="plate-poster" src="static/images/demo_poster-1600.jpg"
+           srcset="static/images/demo_poster-960.jpg 960w, static/images/demo_poster-1600.jpg 1600w"
+           sizes="(min-width:1744px) 1600px, (max-width:760px) 100vw, 92.5vw" width="1600" height="900" decoding="async" loading="lazy"
+           alt="Still from the demo film: seven avatars in a row, whole bodies, in a grey studio.">
+      <button class="play js-only" id="plate-play" type="button"><span class="disc"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6L11 6z" fill="currentColor"/></svg></span><span>Play the film<small>1 min 33 s · with sound</small></span></button>
+      <video class="plate-video" id="demo-video" playsinline preload="none" disableremoteplayback tabindex="-1"
+             aria-label="Demo film with narration, 1 minute 33 seconds"></video>
+      <noscript><video class="plate-video is-on" controls playsinline preload="none"
+             poster="static/images/demo_poster-1600.jpg" src="static/videos/NeuAvatar_demo.mp4"></video></noscript>
+    </div>
+    <div class="demo-row">
+      <button class="qbtn qbtn--accent js-only" id="demo-play" type="button" aria-describedby="demo-meta"><svg class="ico ico-play" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 1.2v9.6L11 6z" fill="currentColor"/></svg><svg class="ico ico-pause" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 1.5H5v9H2.5zM7 1.5h2.5v9H7z" fill="currentColor"/></svg><span id="demo-play-t">Play film</span></button>
+      <span class="demo-meta" id="demo-meta">1 min 33 s · narrated</span>
+      <input class="cmp-seek demo-seek demo-after js-only" id="demo-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the film">
+      <span class="cmp-time demo-after" id="demo-time" aria-hidden="true">0:00 / 1:33</span>
+      <span class="demo-tools">
+        <button class="qbtn demo-after js-only" id="demo-mute" type="button">Mute</button>
+        <button class="qbtn js-only" id="demo-cc" type="button" aria-pressed="true">Captions</button>
+        <button class="qbtn demo-after js-only" id="demo-fs" type="button">Full screen</button>
+      </span>
+    </div>
+    <p class="demo-msg" id="demo-msg" hidden><span>The film could not be loaded.</span> <button class="qbtn" id="demo-retry" type="button">Try again</button></p>
+    <p class="narration narr" id="demo-line" aria-hidden="true"></p>
+  </div>
+  </div>
+</section>
+
+<section class="stage" id="comparison" aria-labelledby="cmp-h">
+  <div class="wrap"><div class="inner inner--cmp">
+    <p class="slate eyebrow"><span>02 &nbsp; Comparison</span><span class="r">10 examples · 5 columns</span></p>
+    <div class="head reveal">
+      <h2 id="cmp-h">Comparison</h2>
+      <p class="lead">All five columns play the same body motion, frame for frame. DynaAvatar and LHM++ take no wind input.</p>
+    </div>
+  </div></div>
+  <div class="cmp" id="cmp">
+    <div class="wrap"><div class="inner inner--cmp">
+      <div class="tabs" id="cmp-tabs" role="tablist" aria-label="Examples">
+        <button class="tab" role="tab" type="button" id="tab-1" data-n="1" aria-controls="cmp-panel" aria-selected="true" tabindex="0"><span class="w">Example</span> <span class="n">1</span></button>
+        <button class="tab" role="tab" type="button" id="tab-2" data-n="2" aria-controls="cmp-panel" aria-selected="false" tabindex="-1"><span class="w">Example</span> <span class="n">2</span></button>
+        <button class="tab" role="tab" type="button" id="tab-3" data-n="3" aria-controls="cmp-panel" aria-selected="false" tabindex="-1"><span class="w">Example</span> <span class="n">3</span></button>
+        <button class="tab" role="tab" type="button" id="tab-4" data-n="4" aria-controls="cmp-panel" aria-selected="false" tabindex="-1"><span class="w">Example</span> <span class="n">4</span></button>
+        <button class="tab" role="tab" type="button" id="tab-5" data-n="5" aria-controls="cmp-panel" aria-selected="false" tabindex="-1"><span class="w">Example</span> <span class="n">5</span></button>
+        <button class="tab" role="tab" type="button" id="tab-6" data-n="6" aria-controls="cmp-panel" aria-selected="false" tabindex="-1"><span class="w">Example</span> <span class="n">6</span></button>
+        <button class="tab" role="tab" type="button" id="tab-7" data-n="7" aria-controls="cmp-panel" aria-selected="false" tabindex="-1"><span class="w">Example</span> <span class="n">7</span></button>
+        <button class="tab" role="tab" type="button" id="tab-8" data-n="8" aria-controls="cmp-panel" aria-selected="false" tabindex="-1"><span class="w">Example</span> <span class="n">8</span></button>
+        <button class="tab" role="tab" type="button" id="tab-9" data-n="9" aria-controls="cmp-panel" aria-selected="false" tabindex="-1"><span class="w">Example</span> <span class="n">9</span></button>
+        <button class="tab" role="tab" type="button" id="tab-10" data-n="10" aria-controls="cmp-panel" aria-selected="false" tabindex="-1"><span class="w">Example</span> <span class="n">10</span></button>
+      </div>
+    </div></div>
+    <div class="film-wrap">
+    <div class="cmp-film" id="cmp-panel" role="tabpanel" aria-labelledby="tab-1" aria-describedby="cmp-key cmp-note" tabindex="0">
+      <!-- <video class="deck"> elements are created by main.js -->
+      <p class="cmp-msg" id="cmp-msg" hidden><span>This example could not be loaded.</span> <button class="qbtn" id="cmp-retry" type="button">Try again</button></p>
+      <noscript><video class="deck is-on" controls muted loop playsinline preload="metadata"
+             src="static/videos/NeuAvatar_comparison_example_01.mp4"></video></noscript>
+    </div>
+    </div>
+    <div class="wrap"><div class="inner inner--cmp">
+      <div class="cmp-bar js-only">
+        <button class="qbtn" id="cmp-play" type="button">Pause</button>
+        <input class="cmp-seek" id="cmp-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the film">
+        <span class="cmp-time" id="cmp-time" aria-hidden="true">0:00 / 0:00</span>
+        <button class="qbtn" id="cmp-fs" type="button">Full screen</button>
+      </div>
+      <p class="cmp-hint">Turn your phone sideways or use full screen for a larger view.</p>
+      <div class="cmp-key" id="cmp-key">
+        <p class="eyebrow k-cap">Columns, left to right</p>
+        <ul class="k-list">
+          <li class="k-ours"><b>NeuAvatar</b><span>No wind</span><span>Wind from left</span><span>Wind from right</span></li>
+          <li class="k-base"><b>DynaAvatar<span class="k-star" id="k-star" hidden>*</span></b><span>No wind input</span></li>
+          <li class="k-base"><b>LHM++</b><span>No wind input</span></li>
+        </ul>
+        <p class="k-foot" id="k-foot" hidden>* DynaAvatar’s training set includes this subject.</p>
+      </div>
+    <p class="cmp-note" id="cmp-note">Each example shows one person with the body still during a gust, then moving in steady wind and, except in Example 8, stopping while the wind continues.</p>
+    </div></div>
+    <p class="vh" id="cmp-live" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="paper" id="paper" aria-labelledby="paper-h">
+  <div class="wrap"><div class="inner">
+    <p class="slate eyebrow"><span>03 &nbsp; Paper</span><span class="r">Abstract · Figures · BibTeX</span></p>
+    <h2 class="paper-h" id="paper-h">Paper</h2>
+  <figure class="fig reveal fig--first" id="fig-1">
+    <div class="fig-scroll" tabindex="0" role="group" aria-label="Figure 1"><a href="static/images/fig1-2400.webp" target="_blank" rel="noopener">
+      <img src="static/images/fig1-1200.webp" srcset="static/images/fig1-1200.webp 1200w, static/images/fig1-2400.webp 2400w"
+           sizes="(min-width:1744px) 1600px, (max-width:760px) max(100vw - 40px, 680px), 92.5vw" width="2400" height="960" loading="lazy" decoding="async"
+           alt="Figure 1 of the paper: one input photo and the model; after the same motion and the same past, three futures branch at one moment: in motion, pose held, wind on.">
+    </a></div>
+    <figcaption><b>Figure 1</b><span>From one photo and the same past motion, three futures: in motion, pose held, wind on.</span></figcaption>
+  </figure>
+    <div class="paper-grid reveal">
+      <div>
+        <h3 class="eyebrow">Abstract</h3>
+      </div>
+      <p class="abstract">Creating believable 3D avatars from a single image requires not only faithful appearance but also clothing that moves naturally and responds to its surroundings. Even under identical body motion, clothing can evolve differently depending on its current state and external forces, making motion-conditioned deformation prediction alone insufficient. We propose NeuAvatar, which recasts feed-forward avatar modeling as neural dynamical simulation, turning an avatar created from a single photo into a dynamical system with its own evolving state. We introduce a unified state representation that enables appearance generation across identities and the learning of shared dynamics, supporting continuous rollout of personalized avatars without per-subject optimization. Crucially, this learned dynamical system accommodates new external forces by learning only how they drive its state, rather than relearning its dynamics or appearance generation. Experiments demonstrate natural responses to body motion and to external forces such as wind introduced after base dynamics training, supporting neural dynamical simulation as a paradigm that unifies feed-forward avatar creation with extensibility to new external forces.</p>
+    </div>
+  <figure class="fig reveal" id="fig-method">
+    <div class="fig-scroll" tabindex="0" role="group" aria-label="Method figure"><a href="static/images/method-2400.webp" target="_blank" rel="noopener">
+      <img src="static/images/method-1200.webp" srcset="static/images/method-1200.webp 1200w, static/images/method-2400.webp 2400w"
+           sizes="(min-width:1744px) 1600px, (max-width:760px) max(100vw - 40px, 680px), 92.5vw" width="2400" height="1102" loading="lazy" decoding="async"
+           alt="Method overview figure from the paper.">
+    </a></div>
+    <figcaption><b>Method</b><span>Method overview, from the paper.</span></figcaption>
+  </figure>
+    <div class="bib reveal" id="bibtex">
+      <div>
+        <h3 id="bib-h">BibTeX</h3>
+        <button class="copy js-only" id="bib-copy" type="button">Copy</button>
+      </div>
+      <div>
+      <div class="bib-block">
+<pre tabindex="0" aria-labelledby="bib-h"><code id="bib">@misc{neuavatar,
+  title  = {Single-Image Avatars as Neural Dynamical Systems},
+  author = {Wei, Haoran and Han, Wencheng and Liu, Wenlei and Tang, Yazhe and Shen, Jianbing}
+}</code></pre>
+      </div>
+      <p class="vh" id="bib-live" aria-live="polite"></p>
+      <p class="bib-msg" id="bib-msg" hidden>Citation selected. Use your device’s Copy command.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="sig">
+  <div class="wrap">
+    <img class="mark reveal" loading="lazy" src="static/images/wordmark.svg" alt="NeuAvatar" width="417" height="100">
+    <div class="sig-row"><span>University of Macau</span><span>Single-Image Avatars as Neural Dynamical Systems</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
