@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Single-Image Avatars as Neural Dynamical Systems</title>
-<meta name="description" content="We propose NeuAvatar, which reformulates motion-regressed avatar dynamics into neural dynamical simulation. We recast a feed-forward avatar as a dynamical system with its own evolving state.">
+<meta name="description" content="We propose NeuAvatar, which reformulates avatar dynamics from motion regression as neural dynamical simulation. Specifically, we recast feed-forward avatars as neural dynamical systems with evolving states.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ABACB0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Single-Image Avatars as Neural Dynamical Systems">
-<meta property="og:description" content="We propose NeuAvatar, which reformulates motion-regressed avatar dynamics into neural dynamical simulation. We recast a feed-forward avatar as a dynamical system with its own evolving state.">
+<meta property="og:description" content="We propose NeuAvatar, which reformulates avatar dynamics from motion regression as neural dynamical simulation. Specifically, we recast feed-forward avatars as neural dynamical systems with evolving states.">
 <meta property="og:image" content="static/images/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
@@ -174,7 +174,7 @@
       <div>
         <h3 class="eyebrow">Abstract</h3>
       </div>
-      <p class="abstract">Creating believable 3D avatars from a single image requires not only faithful appearance but also clothing that moves naturally and responds to its surroundings. Even under identical body motion, clothing can evolve differently depending on its current state and external forces, making motion-conditioned prediction alone insufficient. We propose NeuAvatar, which reformulates motion-regressed avatar dynamics into neural dynamical simulation. We recast a feed-forward avatar as a dynamical system with its own evolving state. The state enables appearance generation across identities and the learning of shared dynamics, supporting continuous rollout of personalized avatars without per-subject optimization. Crucially, this learned dynamical system accommodates new external forces by learning only how they drive its state, rather than relearning its dynamics or appearance generation. Experiments demonstrate natural responses to body motion and to external forces such as wind introduced after base dynamics training, supporting neural dynamical simulation as a paradigm that unifies feed-forward avatar creation with extensibility to new external forces.</p>
+      <p class="abstract">Creating believable 3D avatars from a single image requires not only faithful appearance but also clothing that moves naturally and responds to its surroundings. Even under identical body motion, clothing can evolve differently depending on its current state and external forces, making motion-conditioned prediction alone insufficient. We propose NeuAvatar, which reformulates avatar dynamics from motion regression as neural dynamical simulation. Specifically, we recast feed-forward avatars as neural dynamical systems with evolving states. This state representation enables cross-identity appearance generation and shared dynamics learning, supporting continuous rollout of personalized avatars without per-subject optimization. Crucially, this learned dynamical system accommodates new external forces by learning only their incremental effect on the state, without relearning base dynamics or appearance generation. Experiments demonstrate natural responses to body motion and to external forces such as wind introduced after base dynamics training, supporting neural dynamical simulation as a paradigm that unifies feed-forward avatar creation with extensibility to new external forces.</p>
     </div>
   <figure class="fig reveal" id="fig-method">
     <div class="fig-scroll" tabindex="0" role="group" aria-label="Method figure"><a href="static/images/method-2400.webp" target="_blank" rel="noopener">
